@@ -168,3 +168,27 @@ nav a::after {
 nav a:hover::after {
     width: 100%;
 }
+
+/* Privacy policy */
+.policy h3 {
+    margin-top: var(--spacing-lg);
+}
+
+.policy ul {
+    color: var(--color-text-secondary);
+    padding-left: 1.25rem;
+    margin-bottom: var(--spacing-md);
+}
+
+.policy li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.policy strong {
+    color: var(--color-text-primary);
+}
+
+.policy a {
+    color: var(--color-accent);
+    text-decoration: underline;
+}
