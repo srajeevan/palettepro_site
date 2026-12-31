@@ -3,13 +3,20 @@
 
 <head>
   <meta charset="UTF-8" />
-  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Palette Pro - Master Color like the Old Masters</title>
-  <link rel="stylesheet" href="./style.css" />
+  <title>PalettePro – oil and acrylic paint recipes from any photo</title>
+  <meta name="description" content="Tap a color in any photo and see which paints to mix, and how much of each. For iPhone and iPad." />
+  <meta property="og:title" content="PalettePro – turn any photo into a paint recipe" />
+  <meta property="og:description" content="Tap a color in any photo and see which paints to mix, and how much of each." />
+  <meta property="og:image" content="https://www.palettepro.app/og.jpg" />
+  <meta property="og:url" content="https://www.palettepro.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="apple-itunes-app" content="app-id=6757408609" />
+  <link rel="icon" type="image/png" href="/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css" />
   <script>
     window.onload = function () {
       // Check if there are Supabase params in the URL hash
@@ -28,223 +35,173 @@
   </script>
 </head>
 
-<body>
-  <header class="container"
-    style="padding-top: 2rem; display: flex; justify-content: space-between; align-items: center;">
-    <h2 style="font-size: 1.5rem; margin: 0; background: none; -webkit-text-fill-color: var(--color-text-primary);">
-      Palette Pro</h2>
+<body class="home">
+  <header class="container top">
+    <a class="brand" href="./index.html"><img src="./images/icon.png" width="36" height="36" alt=""> PalettePro</a>
     <nav>
-      <a href="#features" style="margin-left: 1rem;">Features</a>
-      <a href="#pricing" style="margin-left: 1rem;">Pricing</a>
-      <a href="./faq.html" style="margin-left: 1rem;">FAQ</a>
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="./faq.html">FAQ</a>
     </nav>
   </header>
 
   <main>
-    <section id="hero" class="container" style="padding: 4rem 1rem; text-align: center;">
-      <h1>Master Color like the Old Masters.</h1>
-      <p style="font-size: 1.25rem; max-width: 600px; margin: 0 auto 2rem;">The essential digital companion for
-        traditional painters. Analyze values, mix accurate oils, and see the world as a painter does.</p>
-      <div style="margin-bottom: 3rem;">
-        <a href="https://apps.apple.com/us/app/palette-pro-color-studio/id6757408609" target="_blank"
-          style="background: var(--color-accent); color: white; text-decoration: none; display: inline-block; padding: 1rem 2rem; border-radius: var(--radius-md); font-size: 1rem; font-weight: 600; cursor: pointer;">Download
-          on App Store</a>
+    <section class="container hero">
+      <div class="hero-text">
+        <h1>Turn any photo into an oil paint recipe</h1>
+        <p class="lead">Tap a color. PalettePro tells you which paints to mix, and how much of each. For oils and acrylics, on iPhone and iPad.</p>
+        <a class="cta" href="https://apps.apple.com/us/app/palette-pro-color-studio/id6757408609">Download on the App Store</a>
+        <p class="small">Free to use. Pro is optional.</p>
       </div>
-      <div
-        style="background: var(--color-surface); border-radius: var(--radius-lg); overflow: hidden; max-width: 800px; margin: 0 auto; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
-        <!-- Hero Image: Artist Profile -->
-        <img src="./screenshots/img9.jpeg" alt="Palette Pro Interface - Artist Profile"
-          style="width: 100%; display: block;">
+      <div class="demo">
+        <div class="picture"><div class="painting">
+          <img src="./images/pearl.webp" width="1100" height="1287" alt="Girl with a Pearl Earring by Johannes Vermeer">
+            <button type="button" class="spot" style="left:50.9%;top:28%" aria-pressed="true" aria-label="Headscarf"></button>
+            <button type="button" class="spot" style="left:43.6%;top:43.5%" aria-pressed="false" aria-label="Cheek"></button>
+            <button type="button" class="spot" style="left:58.2%;top:52.8%" aria-pressed="false" aria-label="Shadow under the ear"></button>
+            <button type="button" class="spot" style="left:40%;top:54.8%" aria-pressed="false" aria-label="Lips"></button>
+            <button type="button" class="spot" style="left:67.3%;top:15.5%" aria-pressed="false" aria-label="Yellow cloth"></button>
+            <button type="button" class="spot" style="left:50.9%;top:74.6%" aria-pressed="false" aria-label="Jacket"></button>
+        </div></div>
+        <div class="recipe" aria-live="polite">
+          <div class="match">
+            <div class="swatches"><span id="photo"></span><span id="mix"></span></div>
+            <div><strong id="name"></strong><span id="quality"></span></div>
+          </div>
+          <ul id="paints"></ul>
+        </div>
+        <p class="small">Tap a ring. These are recipes from the app, for twelve Gamblin oils.</p>
       </div>
     </section>
 
-    <section id="features" class="container" style="padding: 4rem 1rem;">
-      <h2 style="text-align: center; margin-bottom: 5rem;">Features Overview</h2>
-
-      <!-- Feature 1a: Color Picker -->
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>1. Virtual Color Picker 🎯</h3>
-          <p style="font-style: italic; color: var(--color-accent); font-size: 1.2rem; margin-bottom: 1rem;">Pinpoint
-            accuracy.</p>
-          <p>Select any color from your reference photo with our advanced picker.</p>
-          <ul style="padding-left: 1.2rem; color: var(--color-text-secondary); margin-top: 1rem; line-height: 1.8;">
-            <li><strong>Target Selection:</strong> Drag to pick specific hues.</li>
-            <li><strong>Instant Analysis:</strong> See RGB/HSB values instantly.</li>
-          </ul>
-        </div>
-        <div class="feature-image">
-          <img src="./screenshots/img1.jpeg" alt="Virtual Color Picker">
-        </div>
-      </div>
-
-      <!-- Feature 1b: Realistic Mixing -->
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>2. Realistic Mixing Recipes 🎨</h3>
-          <p style="font-style: italic; color: var(--color-accent); font-size: 1.2rem; margin-bottom: 1rem;">Stop
-            guessing. Start mixing.</p>
-          <p>Our proprietary engine tells you exactly how to mix that color using real tubes of paint.</p>
-          <ul style="padding-left: 1.2rem; color: var(--color-text-secondary); margin-top: 1rem; line-height: 1.8;">
-            <li><strong>Real Pigments:</strong> Uses Cadmiums, Ochres, and Umbers.</li>
-            <li><strong>Precise Ratios:</strong> "4 parts White + 1 part Alizarin".</li>
-          </ul>
-        </div>
-        <div class="feature-image">
-          <img src="./screenshots/img2.jpeg" alt="Realistic Mixing Recipes">
-        </div>
-      </div>
-
-      <!-- Feature 2: Squint Mode -->
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>3. Squint Mode 👁️</h3>
-          <p style="font-style: italic; color: var(--color-accent); font-size: 1.2rem; margin-bottom: 1rem;">Simulate
-            the artist's squint.</p>
-          <ul style="padding-left: 1.2rem; color: var(--color-text-secondary); margin-top: 1rem; line-height: 1.8;">
-            <li><strong>Detail Reduction:</strong> Remove distracting details to focus on "big masses."</li>
-            <li><strong>Adjustable Intensity:</strong> Control exactly how much detail you want to see.</li>
-          </ul>
-        </div>
-        <div class="feature-image">
-          <img src="./screenshots/img5_1.jpeg" alt="Squint Mode Interface">
-        </div>
-      </div>
-
-      <!-- Feature 3a: Palette Generator -->
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>4. Harmonious Palettes 📸</h3>
-          <p style="font-style: italic; color: var(--color-accent); font-size: 1.2rem; margin-bottom: 1rem;">Capture the
-            essence of a scene.</p>
-          <ul style="padding-left: 1.2rem; color: var(--color-text-secondary); margin-top: 1rem; line-height: 1.8;">
-            <li><strong>Auto-Extraction:</strong> Generate a harmonious color palette from any photo.</li>
-            <li><strong>Save & Organize:</strong> Keep your favorite palettes in your library.</li>
-          </ul>
-        </div>
-        <div class="feature-image">
-          <img src="./screenshots/img3.jpeg" alt="Palette Generator Interface">
-        </div>
-      </div>
-
-      <!-- Feature 3b: Palette Mixing -->
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>5. Palette Mixing Guide 🧪</h3>
-          <p style="font-style: italic; color: var(--color-accent); font-size: 1.2rem; margin-bottom: 1rem;">Mix your
-            entire palette.</p>
-          <p>Get mixing recipes for every single color in your generated palette.</p>
-        </div>
-        <div class="feature-image">
-          <img src="./screenshots/img4.jpeg" alt="Palette Mixing Interface">
-        </div>
-      </div>
-
-      <!-- Feature 4: Value Map -->
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>6. Value Map 🌗</h3>
-          <p style="font-style: italic; color: var(--color-accent); font-size: 1.2rem; margin-bottom: 1rem;">See the
-            structure beneath the color.</p>
-          <ul style="padding-left: 1.2rem; color: var(--color-text-secondary); margin-top: 1rem; line-height: 1.8;">
-            <li><strong>Grayscale Mode:</strong> Instantly convert any reference photo to black & white.</li>
-            <li><strong>Temperature Map:</strong> Visualize warm vs. cool zones to nail color harmony.</li>
-          </ul>
-        </div>
-        <div class="feature-image">
-          <img src="./screenshots/img7.jpeg" alt="Value Map Interface">
-        </div>
-      </div>
-
-      <!-- Feature 5: Library -->
-      <div class="feature-row">
-        <div class="feature-content">
-          <h3>7. Library & Cloud Sync ☁️</h3>
-          <p style="font-style: italic; color: var(--color-accent); font-size: 1.2rem; margin-bottom: 1rem;">Your
-            studio, everywhere.</p>
-          <ul style="padding-left: 1.2rem; color: var(--color-text-secondary); margin-top: 1rem; line-height: 1.8;">
-            <li><strong>Save Palettes:</strong> Organize your inspirations and recipes in one place.</li>
-            <li><strong>Cloud Sync:</strong> (Pro) Access your data across all your devices seamlessly.</li>
-          </ul>
-        </div>
-        <div class="feature-image">
-          <img src="./screenshots/img10.jpeg" alt="Library Interface">
-        </div>
-      </div>
-
-      <!-- Additional Capabilities Grid -->
-      <div style="margin-top: 6rem; text-align: center;">
-        <h3 style="margin-bottom: 3rem; font-size: 2rem;">Additional Capabilities</h3>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
-
-          <div style="padding: 2rem; background: var(--color-surface); border-radius: var(--radius-md);">
-            <h4 style="color: white; margin-bottom: 1rem;">Offline Capable</h4>
-            <p style="margin: 0;">Mixing, Squint, and Value Map tools work completely offline. Perfect for plein air
-              painting in remote locations.</p>
+    <section id="features" class="container">
+      <h2>From photo to palette knife</h2>
+      <div class="panels">
+        <article class="panel wide skin">
+          <div class="panel-text">
+            <h3>Recipes made from the paints you own</h3>
+            <p>Choose your brand, tick your tubes, and every recipe uses only those. A tube that isn’t listed can be added with its pigment code.</p>
           </div>
-
-          <div style="padding: 2rem; background: var(--color-surface); border-radius: var(--radius-md);">
-            <h4 style="color: white; margin-bottom: 1rem;">Universal Pigments</h4>
-            <p style="margin: 0;">We use standard names strictly (e.g., "Burnt Sienna", "Ultramarine") so you can use
-              any professional brand.</p>
+          <div class="phone"><img src="./images/paints.webp" width="720" height="1564" loading="lazy" alt="My Paints with twelve Gamblin oils"></div>
+        </article>
+        <article class="panel half ochre">
+          <div class="panel-text">
+            <h3>See how much of each paint to mix</h3>
+            <p>Parts, percentages and the order to mix in, with the color of the pile after each paint.</p>
           </div>
-
-          <div style="padding: 2rem; background: var(--color-surface); border-radius: var(--radius-md);">
-            <h4 style="color: white; margin-bottom: 1rem;">Export Options</h4>
-            <p style="margin: 0;">Share your generated palettes and recipes with students, friends, or social media.</p>
+          <div class="phone"><img src="./images/recipe.webp" width="720" height="1564" loading="lazy" alt="A mixing recipe in parts"></div>
+        </article>
+        <article class="panel half umber">
+          <div class="panel-text">
+            <h3>Plan lights and darks before you paint</h3>
+            <p>Values, Notan and Squint reduce a photo to its big shapes. Slide to compare with the original.</p>
           </div>
-
-        </div>
+          <div class="phone"><img src="./images/compare.webp" width="720" height="1564" loading="lazy" alt="A painting split between the original and four values"></div>
+        </article>
+        <article class="panel third teal">
+          <div class="panel-text">
+            <h3>Draw it in proportion</h3>
+            <p>Lay a grid over your photo, with any number of rows and columns.</p>
+          </div>
+          <div class="phone"><img src="./images/grid.webp" width="720" height="1564" loading="lazy" alt="A self-portrait by Van Gogh with a drawing grid"></div>
+        </article>
+        <article class="panel third blue">
+          <div class="panel-text">
+            <h3>See everywhere a color appears</h3>
+            <p>Pick a color and everything like it lights up.</p>
+          </div>
+          <div class="phone"><img src="./images/where.webp" width="720" height="1564" loading="lazy" alt="A painting where only the matching blue is lit"></div>
+        </article>
+        <article class="panel third rust">
+          <div class="panel-text">
+            <h3>Find warm and cool</h3>
+            <p>See where the light turns warm and the shadows turn cool.</p>
+          </div>
+          <div class="phone"><img src="./images/temperature.webp" width="720" height="1564" loading="lazy" alt="A painting shown as warm and cool areas"></div>
+        </article>
+        <article class="panel half coral">
+          <div class="panel-text">
+            <h3>See where a color can go next</h3>
+            <p>The Mix Map shows what one more paint would do to your pile. Tap to follow a path.</p>
+          </div>
+          <div class="phone"><img src="./images/map.webp" width="720" height="1564" loading="lazy" alt="A color surrounded by the colors it can become"></div>
+        </article>
+        <article class="panel half cream">
+          <div class="panel-text">
+            <h3>Practice before you open a tube</h3>
+            <p>Squeeze, stir and watch the color change. Daily Mix gives you a new color to match every day.</p>
+          </div>
+          <div class="phone"><img src="./images/mixer.webp" width="720" height="1564" loading="lazy" alt="Two tubes of paint being stirred together"></div>
+        </article>
       </div>
 
-
+      <div class="more">
+        <div>
+          <h3>Check your real mix</h3>
+          <p>Photograph your paint next to white paper. Check My Mix shows how close you are and which paint to add.</p>
+        </div>
+        <div>
+          <h3>Check your drawing</h3>
+          <p>Lay your reference over your canvas in the camera and see where the proportions drift.</p>
+        </div>
+        <div>
+          <h3>Print it for the easel</h3>
+          <p>Make a mixing chart of your own tubes, or a painting record with the photo and every recipe.</p>
+        </div>
+        <div>
+          <h3>In 14 languages</h3>
+          <p>English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Russian, Japanese, Korean and Chinese.</p>
+        </div>
+      </div>
     </section>
 
-    <section id="pricing" class="container" style="padding: 4rem 1rem;">
-      <h2 style="text-align: center; margin-bottom: 3rem;">Pricing & Membership</h2>
-      <div
-        style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; max-width: 900px; margin: 0 auto;">
+    <section class="container brands">
+      <h2>Real tubes, from nine brands</h2>
+      <dl>
+        <dt>Oils</dt>
+        <dd>Winsor &amp; Newton, Winton, Gamblin, Williamsburg, Rembrandt, Old Holland</dd>
+        <dt>Acrylics</dt>
+        <dd>Golden, Liquitex, Winsor &amp; Newton, Amsterdam</dd>
+      </dl>
+      <p>Recipes are estimates based on published paint data. Paints, light and screens vary, so mix a small test first. Brand names belong to their owners, and PalettePro is not affiliated with them.</p>
+    </section>
 
-        <div
-          style="background: var(--color-surface); padding: 2rem; border-radius: var(--radius-md); border: 1px solid #333;">
-          <h3>Free Tier</h3>
-          <p>Perfect for hobbyists.</p>
-          <ul style="list-style: none; padding: 0;">
-            <li>✅ Standard Mixing</li>
-            <li>✅ Grayscale Value Map</li>
-            <li>✅ Basic Squint</li>
-            <li>✅ Save 3 Palettes</li>
-          </ul>
-        </div>
-
-        <div
-          style="background: var(--color-surface); padding: 2rem; border-radius: var(--radius-md); border: 1px solid var(--color-accent); position: relative;">
-          <div
-            style="position: absolute; top: -10px; right: 20px; background: var(--color-accent); padding: 0.25rem 0.75rem; border-radius: 20px; font-size: 0.8rem; font-weight: bold;">
-            POPULAR</div>
-          <h3>Palette Pro</h3>
-          <p>For serious painters.</p>
-          <ul style="list-style: none; padding: 0;">
-            <li>👑 Advanced Mixing</li>
-            <li>👑 Temperature Map</li>
-            <li>👑 Unlimited Squint</li>
-            <li>👑 Unlimited Palettes</li>
-            <li>👑 Cloud Sync</li>
-          </ul>
-        </div>
-
+    <section id="pricing" class="container pricing">
+      <h2>Free to start, Pro when you paint every week</h2>
+      <div class="table">
+        <table>
+          <thead>
+            <tr><td></td><th scope="col">Free</th><th scope="col">Pro<span>$6.99 a month, or $44.99 a year</span></th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Mixing recipes</th><td>10 a day from photos, 10 a day from palettes</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Two-paint, no-black and no-cadmium versions</th><td>–</td><td>Included</td></tr>
+            <tr><th scope="row">Paints in your list</th><td>12, from one brand</td><td>All 9 brands, no limit</td></tr>
+            <tr><th scope="row">Paints you add yourself</th><td>1</td><td>No limit</td></tr>
+            <tr><th scope="row">Check My Mix</th><td>3 mixes</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Adjust, Mix Map and base mix</th><td>1 try each</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Values, Notan, Squint, crop and grid</th><td>Included</td><td>Included</td></tr>
+            <tr><th scope="row">Edges, color strength, Check My Drawing</th><td>1 photo each</td><td>Unlimited</td></tr>
+            <tr><th scope="row">Temperature map</th><td>–</td><td>Included</td></tr>
+            <tr><th scope="row">Printed mixing charts and painting records</th><td>–</td><td>Included</td></tr>
+            <tr><th scope="row">Daily Mix and Paint Mixer</th><td>Included</td><td>Included</td></tr>
+            <tr><th scope="row">Saved palettes</th><td>3</td><td>Unlimited</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p class="small">US prices. The App Store shows yours in your own currency before you buy. Subscriptions renew until you cancel, and you can cancel any time in your App Store settings.</p>
+      <a class="cta" href="https://apps.apple.com/us/app/palette-pro-color-studio/id6757408609">Download on the App Store</a>
     </section>
   </main>
 
-  <footer style="background: var(--color-surface); padding: 4rem 1rem; margin-top: 4rem;">
-    <div class="container" style="text-align: center; color: var(--color-text-secondary);">
-      <p>&copy; 2026 Palette Pro. All rights reserved.</p>
-      <div style="margin-top: 1rem;">
-        <a href="./privacy.html" style="margin: 0 0.5rem; text-decoration: underline;">Privacy Policy</a>
-        <a href="./terms.html" style="margin: 0 0.5rem; text-decoration: underline;">Terms of Service</a>
-        <a href="./faq.html" style="margin: 0 0.5rem; text-decoration: underline;">FAQ</a>
-        <a href="mailto:support@palettepro.app" style="margin: 0 0.5rem; text-decoration: underline;">Support</a>
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 PalettePro</p>
+      <div>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./faq.html">FAQ</a>
+        <a href="mailto:support@palettepro.app">Support</a>
       </div>
     </div>
   </footer>
