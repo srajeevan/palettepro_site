@@ -15,8 +15,10 @@
   <link rel="icon" type="image/png" href="/icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="/media/mode-original.webp" />
   <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./home.css" />
   <script>
     window.onload = function () {
       // Check if there are Supabase params in the URL hash
@@ -36,134 +38,95 @@
 </head>
 
 <body class="home">
-  <header class="container top">
+  <header class="bar">
     <a class="brand" href="./index.html"><img src="./images/icon.png" width="36" height="36" alt=""> PalettePro</a>
     <nav>
-      <a href="#features">Features</a>
+      <a href="#recipe">Recipes</a>
+      <a href="#see">Photo tools</a>
+      <a href="#play">Try mixing</a>
       <a href="#pricing">Pricing</a>
-      <a href="./faq.html">FAQ</a>
     </nav>
+    <a class="get" href="https://apps.apple.com/us/app/palette-pro-color-studio/id6757408609">Get the app</a>
   </header>
 
   <main>
-    <section class="container hero">
-      <div class="hero-text">
-        <h1>Turn any photo into an oil paint recipe</h1>
-        <p class="lead">Tap a color. PalettePro tells you which paints to mix, and how much of each. For oils and acrylics, on iPhone and iPad.</p>
+    <section class="hero" id="top">
+      <div class="canvas">
+        <div class="sitter">
+          <img src="/media/mode-original.webp" width="1400" height="1638" alt="Girl with a Pearl Earring by Johannes Vermeer" fetchpriority="high">
+          <button type="button" class="spot" style="left:50.9%;top:28%" aria-pressed="false" aria-label="Headscarf"></button><button type="button" class="spot" style="left:43.6%;top:43.5%" aria-pressed="false" aria-label="Cheek"></button><button type="button" class="spot" style="left:58.2%;top:52.8%" aria-pressed="false" aria-label="Shadow under the ear"></button><button type="button" class="spot" style="left:40%;top:54.8%" aria-pressed="false" aria-label="Lips"></button><button type="button" class="spot" style="left:67.3%;top:15.5%" aria-pressed="false" aria-label="Yellow cloth"></button><button type="button" class="spot" style="left:50.9%;top:74.6%" aria-pressed="false" aria-label="Jacket"></button>
+        </div>
+      </div>
+      <div class="pitch">
+        <h1>Tap a color.<br>Mix the paint.</h1>
+        <p class="lead">PalettePro turns any photo into recipes for real oils and acrylics, and helps you plan, mix and check your painting.</p>
         <a class="cta" href="https://apps.apple.com/us/app/palette-pro-color-studio/id6757408609">Download on the App Store</a>
-        <p class="small">Free to use. Pro is optional.</p>
-      </div>
-      <div class="demo">
-        <div class="picture"><div class="painting">
-          <img src="./images/pearl.webp" width="1100" height="1287" alt="Girl with a Pearl Earring by Johannes Vermeer">
-            <button type="button" class="spot" style="left:50.9%;top:28%" aria-pressed="true" aria-label="Headscarf"></button>
-            <button type="button" class="spot" style="left:43.6%;top:43.5%" aria-pressed="false" aria-label="Cheek"></button>
-            <button type="button" class="spot" style="left:58.2%;top:52.8%" aria-pressed="false" aria-label="Shadow under the ear"></button>
-            <button type="button" class="spot" style="left:40%;top:54.8%" aria-pressed="false" aria-label="Lips"></button>
-            <button type="button" class="spot" style="left:67.3%;top:15.5%" aria-pressed="false" aria-label="Yellow cloth"></button>
-            <button type="button" class="spot" style="left:50.9%;top:74.6%" aria-pressed="false" aria-label="Jacket"></button>
-        </div></div>
-        <div class="recipe" aria-live="polite">
-          <div class="match">
-            <div class="swatches"><span id="photo"></span><span id="mix"></span></div>
-            <div><strong id="name"></strong><span id="quality"></span></div>
-          </div>
-          <ul id="paints"></ul>
-        </div>
-        <p class="small">Tap a ring. These are recipes from the app, for twelve Gamblin oils.</p>
-      </div>
-    </section>
-
-    <section id="features" class="container">
-      <h2>From photo to palette knife</h2>
-      <div class="panels">
-        <article class="panel wide skin">
-          <div class="panel-text">
-            <h3>Recipes made from the paints you own</h3>
-            <p>Choose your brand, tick your tubes, and every recipe uses only those. A tube that isn’t listed can be added with its pigment code.</p>
-          </div>
-          <div class="phone"><img src="./images/paints.webp" width="720" height="1564" loading="lazy" alt="My Paints with twelve Gamblin oils"></div>
-        </article>
-        <article class="panel half ochre">
-          <div class="panel-text">
-            <h3>See how much of each paint to mix</h3>
-            <p>Parts, percentages and the order to mix in, with the color of the pile after each paint.</p>
-          </div>
-          <div class="phone"><img src="./images/recipe.webp" width="720" height="1564" loading="lazy" alt="A mixing recipe in parts"></div>
-        </article>
-        <article class="panel half umber">
-          <div class="panel-text">
-            <h3>Plan lights and darks before you paint</h3>
-            <p>Values, Notan and Squint reduce a photo to its big shapes. Slide to compare with the original.</p>
-          </div>
-          <div class="phone"><img src="./images/compare.webp" width="720" height="1564" loading="lazy" alt="A painting split between the original and four values"></div>
-        </article>
-        <article class="panel third teal">
-          <div class="panel-text">
-            <h3>Draw it in proportion</h3>
-            <p>Lay a grid over your photo, with any number of rows and columns.</p>
-          </div>
-          <div class="phone"><img src="./images/grid.webp" width="720" height="1564" loading="lazy" alt="A self-portrait by Van Gogh with a drawing grid"></div>
-        </article>
-        <article class="panel third blue">
-          <div class="panel-text">
-            <h3>See everywhere a color appears</h3>
-            <p>Pick a color and everything like it lights up.</p>
-          </div>
-          <div class="phone"><img src="./images/where.webp" width="720" height="1564" loading="lazy" alt="A painting where only the matching blue is lit"></div>
-        </article>
-        <article class="panel third rust">
-          <div class="panel-text">
-            <h3>Find warm and cool</h3>
-            <p>See where the light turns warm and the shadows turn cool.</p>
-          </div>
-          <div class="phone"><img src="./images/temperature.webp" width="720" height="1564" loading="lazy" alt="A painting shown as warm and cool areas"></div>
-        </article>
-        <article class="panel half coral">
-          <div class="panel-text">
-            <h3>See where a color can go next</h3>
-            <p>The Mix Map shows what one more paint would do to your pile. Tap to follow a path.</p>
-          </div>
-          <div class="phone"><img src="./images/map.webp" width="720" height="1564" loading="lazy" alt="A color surrounded by the colors it can become"></div>
-        </article>
-        <article class="panel half cream">
-          <div class="panel-text">
-            <h3>Practice before you open a tube</h3>
-            <p>Squeeze, stir and watch the color change. Daily Mix gives you a new color to match every day.</p>
-          </div>
-          <div class="phone"><img src="./images/mixer.webp" width="720" height="1564" loading="lazy" alt="Two tubes of paint being stirred together"></div>
-        </article>
-      </div>
-
-      <div class="more">
-        <div>
-          <h3>Check your real mix</h3>
-          <p>Photograph your paint next to white paper. Check My Mix shows how close you are and which paint to add.</p>
-        </div>
-        <div>
-          <h3>Check your drawing</h3>
-          <p>Lay your reference over your canvas in the camera and see where the proportions drift.</p>
-        </div>
-        <div>
-          <h3>Print it for the easel</h3>
-          <p>Make a mixing chart of your own tubes, or a painting record with the photo and every recipe.</p>
-        </div>
-        <div>
-          <h3>In 14 languages</h3>
-          <p>English, German, French, Spanish, Italian, Portuguese, Dutch, Polish, Turkish, Ukrainian, Russian, Japanese, Korean and Chinese.</p>
+        <div class="bench" aria-live="polite">
+          <div class="stage"><div class="dabs"></div><img class="pile" alt="" width="520" height="520"></div>
+          <p class="says"><strong></strong><span></span></p>
         </div>
       </div>
     </section>
 
-    <section class="container brands">
+    <section class="story" id="recipe">
+      <div class="pin">
+        <h2 class="sr">How a recipe works</h2>
+        <div class="lines">
+          <article data-paint="#8fb0dc" data-ink="dark"><h3>Touch the color you want</h3><p>Drag the marker over your photo. The magnifier shows exactly where you are.</p><div class="device inline"><video muted loop playsinline preload="none" poster="/media/tap.webp" data-src="/media/tap.mp4" width="600" height="1304" aria-label="Choosing the skin tone in a portrait"></video></div></article><article data-paint="#e8c5a8" data-ink="dark"><h3>Read the recipe</h3><p>Which paints, how many parts, and the order to mix them in. Press Mix it and watch the color build.</p><div class="device inline"><video muted loop playsinline preload="none" poster="/media/recipe.webp" data-src="/media/recipe.mp4" width="600" height="1304" aria-label="A skin tone recipe being mixed"></video></div></article><article data-paint="#c9a568" data-ink="dark"><h3>Keep to the tubes in your box</h3><p>Choose your brand, tick your paints, and every recipe uses only those.</p><div class="device inline"><video muted loop playsinline preload="none" poster="/media/paints.webp" data-src="/media/paints.mp4" width="600" height="1304" aria-label="Choosing the paints you own"></video></div></article><article data-paint="#d97a63" data-ink="dark"><h3>See where one more paint takes it</h3><p>The Mix Map shows your pile, and the colors it can turn into next. Tap one to follow the path.</p><div class="device inline"><video muted loop playsinline preload="none" poster="/media/map.webp" data-src="/media/map.mp4" width="600" height="1304" aria-label="A color surrounded by the colors it can become"></video></div></article><article data-paint="#4a2a20" data-ink="light"><h3>Check the real pile</h3><p>Photograph your paint next to white paper. Check My Mix tells you what to add.</p><div class="device inline"><video muted loop playsinline preload="none" poster="/media/checkmix.webp" data-src="/media/checkmix.mp4" width="600" height="1304" aria-label="Check My Mix saying the mix needs more yellow"></video></div></article>
+        </div>
+        <div class="stack">
+          <div class="device big"><video muted loop playsinline preload="none" poster="/media/tap.webp" data-src="/media/tap.mp4" width="600" height="1304" aria-label="Choosing the skin tone in a portrait"></video><video muted loop playsinline preload="none" poster="/media/recipe.webp" data-src="/media/recipe.mp4" width="600" height="1304" aria-label="A skin tone recipe being mixed"></video><video muted loop playsinline preload="none" poster="/media/paints.webp" data-src="/media/paints.mp4" width="600" height="1304" aria-label="Choosing the paints you own"></video><video muted loop playsinline preload="none" poster="/media/map.webp" data-src="/media/map.mp4" width="600" height="1304" aria-label="A color surrounded by the colors it can become"></video><video muted loop playsinline preload="none" poster="/media/checkmix.webp" data-src="/media/checkmix.mp4" width="600" height="1304" aria-label="Check My Mix saying the mix needs more yellow"></video></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="see" id="see">
+      <div class="pin">
+        <div class="easel">
+          <img data-src="/media/mode-original.webp" alt="" width="1400" height="1638"><img data-src="/media/mode-values.webp" alt="" width="1400" height="1638"><img data-src="/media/mode-notan.webp" alt="" width="1400" height="1638"><img data-src="/media/mode-squint.webp" alt="" width="1400" height="1638"><img data-src="/media/mode-edges.webp" alt="" width="1400" height="1638"><img data-src="/media/mode-temperature.webp" alt="" width="1400" height="1638"><img data-src="/media/mode-strength.webp" alt="" width="1400" height="1638">
+          <svg class="grid" viewBox="0 0 1400 1638" aria-hidden="true"></svg>
+        </div>
+        <i class="wipe"></i>
+        <div class="words">
+          <h2>See it like a painter</h2>
+          <div class="names"><button type="button" data-bg="#030212" data-note="This is where every portrait starts.">Your photo</button><button type="button" data-bg="#100600" data-note="Light and dark, grouped into a few clear steps.">Values</button><button type="button" data-bg="#191919" data-note="Only two values. Does the picture still read?">Notan</button><button type="button" data-bg="#040312" data-note="The details melt, and the big shapes stay.">Squint</button><button type="button" data-bg="#0f0f0f" data-note="Blue lines are sharp. Orange marks where an edge goes soft.">Edges</button><button type="button" data-bg="#171e28" data-note="Orange is warm, blue is cool.">Temperature</button><button type="button" data-bg="#030303" data-note="Only the strongest colors stay.">Color strength</button><button type="button" data-bg="#030212" data-note="Now draw it square by square.">Grid</button></div>
+          <p class="note" aria-live="polite">This is where every portrait starts.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="film">
+      <video muted loop playsinline preload="none" poster="/media/draw.webp" data-src="/media/draw.mp4" aria-label="A painter starting a portrait on a toned canvas"></video>
+      <h2>You still hold the brush.</h2>
+    </section>
+
+    <section class="play" id="play">
+      <div class="play-text">
+        <h2>Go on, mix her colors</h2>
+        <p>Tap a tube to squeeze out one part. Drag to stir. When the paint disappears into the background, you have it.</p>
+        <div class="goals" role="group" aria-label="Color to match"></div>
+        <p class="result" aria-live="polite"><b>0</b><span>Squeeze out some paint</span></p>
+      </div>
+      <div class="table-top">
+        <canvas width="900" height="640" aria-label="Paint you can stir"></canvas>
+        <div class="tubes"></div>
+        <div class="tools"><button type="button" id="stir">Stir for me</button><button type="button" id="hint">Show me how</button><button type="button" id="clear">Start again</button></div>
+        <p class="small">The colors come from the same paint calculations as the app.</p>
+      </div>
+    </section>
+
+    <section class="wall">
+      <h2>And while you paint</h2>
+      <div class="tiles">
+        <article class="tile ink wide"><div><h3>Find what is off in your drawing</h3><p>Photograph your painting and line it up with your photo. Orange shows where the painting is lighter, blue where it is darker.</p></div><div class="device "><video muted loop playsinline preload="none" poster="/media/drawing.webp" data-src="/media/drawing.mp4" width="600" height="1304" aria-label="A painting compared with its photo"></video></div></article><article class="tile blue "><div><h3>A whole palette from one photo</h3><p>Four to twelve colors, each with its own recipe.</p></div><div class="device "><video muted loop playsinline preload="none" poster="/media/palette.webp" data-src="/media/palette.mp4" width="600" height="1304" aria-label="A palette of twelve colors taken from a portrait"></video></div></article><article class="tile green "><div><h3>A new color to match every day</h3><p>Daily Mix: squeeze, stir and train your eye.</p></div><div class="device "><video muted loop playsinline preload="none" poster="/media/daily.webp" data-src="/media/daily.mp4" width="600" height="1304" aria-label="Stirring paint until it matches the color of the day"></video></div></article><article class="tile cream "><div><h3>Find the composition first</h3><p>Move the frame, with thirds, diagonals or the golden ratio as a guide.</p></div><div class="device "><video muted loop playsinline preload="none" poster="/media/crop.webp" data-src="/media/crop.mp4" width="600" height="1304" aria-label="Cropping a portrait with guides"></video></div></article><article class="tile umber "><div><h3>Plan in one color, like an underpainting</h3><p>See your values in umber, sienna, green, blue or gray.</p></div><div class="device "><video muted loop playsinline preload="none" poster="/media/tools.webp" data-src="/media/tools.mp4" width="600" height="1304" aria-label="Values shown in different single colors"></video></div></article>
+      </div>
+    </section>
+
+    <section class="names-roll" aria-label="Paint brands and languages">
       <h2>Real tubes, from nine brands</h2>
-      <dl>
-        <dt>Oils</dt>
-        <dd>Winsor &amp; Newton, Winton, Gamblin, Williamsburg, Rembrandt, Old Holland</dd>
-        <dt>Acrylics</dt>
-        <dd>Golden, Liquitex, Winsor &amp; Newton, Amsterdam</dd>
-      </dl>
-      <p>Recipes are estimates based on published paint data. Paints, light and screens vary, so mix a small test first. Brand names belong to their owners, and PalettePro is not affiliated with them.</p>
+      <div class="roll"><p>Winsor &amp; Newton <i></i> Winton <i></i> Gamblin <i></i> Williamsburg <i></i> Rembrandt <i></i> Old Holland <i></i> Golden <i></i> Liquitex <i></i> Amsterdam <i></i></p></div>
+      <div class="roll back"><p>English <i></i> Deutsch <i></i> Français <i></i> Español <i></i> Italiano <i></i> Português <i></i> Nederlands <i></i> Polski <i></i> Türkçe <i></i> Українська <i></i> Русский <i></i> 日本語 <i></i> 한국어 <i></i> 简体中文 <i></i></p></div>
+      <p class="container fine">Oils from Winsor &amp; Newton, Winton, Gamblin, Williamsburg, Rembrandt and Old Holland. Acrylics from Golden, Liquitex, Winsor &amp; Newton and Amsterdam. Recipes are estimates based on published paint data. Paints, light and screens vary, so mix a small test first. Brand names belong to their owners, and PalettePro is not affiliated with them.</p>
     </section>
 
     <section id="pricing" class="container pricing">
@@ -190,13 +153,21 @@
         </table>
       </div>
       <p class="small">US prices. The App Store shows yours in your own currency before you buy. Subscriptions renew until you cancel, and you can cancel any time in your App Store settings.</p>
-      <a class="cta" href="https://apps.apple.com/us/app/palette-pro-color-studio/id6757408609">Download on the App Store</a>
+    </section>
+
+    <section class="last">
+      <video muted loop playsinline preload="none" poster="/media/knife.webp" data-src="/media/knife.mp4" aria-label="A palette knife mixing paint"></video>
+      <div>
+        <h2>What will you paint next?</h2>
+        <a class="cta" href="https://apps.apple.com/us/app/palette-pro-color-studio/id6757408609">Download on the App Store</a>
+        <p>For iPhone and iPad. Free to use, Pro is optional.</p>
+      </div>
     </section>
   </main>
 
   <footer>
     <div class="container">
-      <p>&copy; 2026 PalettePro</p>
+      <p>&copy; 2027 PalettePro</p>
       <div>
         <a href="./privacy.html">Privacy Policy</a>
         <a href="./terms.html">Terms of Service</a>
@@ -205,7 +176,7 @@
       </div>
     </div>
   </footer>
-  <script type="module" src="/main.js"></script>
+  <script type="module" src="/home.js"></script>
 </body>
 
 </html>
